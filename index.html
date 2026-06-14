@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Tester - Test Your Typing Speed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle Button -->
+    <div class="theme-toggle-container">
+        <button id="themeToggle" class="theme-toggle" title="Toggle Dark/Light Mode">
+            <span class="toggle-icon">🌙</span>
+        </button>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="title">⌨️ Typing Speed Tester</h1>
+            <p class="subtitle">Test your typing speed and accuracy</p>
+        </header>
+
+        <!-- Statistics Section -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-label">Time</div>
+                <div class="stat-value" id="timeDisplay">60s</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">WPM</div>
+                <div class="stat-value" id="wpmDisplay">0</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Accuracy</div>
+                <div class="stat-value" id="accuracyDisplay">100%</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Errors</div>
+                <div class="stat-value" id="errorsDisplay">0</div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Paragraph Section -->
+        <div class="paragraph-section">
+            <p class="paragraph" id="paragraph"></p>
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <textarea
+                id="inputField"
+                class="input-field"
+                placeholder="Click here and start typing..."
+                spellcheck="false"
+                autocomplete="off"
+            ></textarea>
+        </div>
+
+        <!-- Buttons Section -->
+        <div class="buttons-container">
+            <button id="restartBtn" class="btn btn-primary">
+                <span class="btn-icon">🔄</span> Restart Test (R)
+            </button>
+            <button id="soundToggle" class="btn btn-secondary">
+                <span class="btn-icon">🔊</span> Sound: ON
+            </button>
+        </div>
+
+        <!-- Best Score Section -->
+        <div class="best-score-section">
+            <h3>Best Score</h3>
+            <div class="best-score-card">
+                <div class="best-score-item">
+                    <span class="best-score-label">Best WPM:</span>
+                    <span class="best-score-value" id="bestWpm">0</span>
+                </div>
+                <div class="best-score-item">
+                    <span class="best-score-label">Best Accuracy:</span>
+                    <span class="best-score-value" id="bestAccuracy">0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Section -->
+        <div class="instructions-section">
+            <h3>Instructions</h3>
+            <ul class="instructions-list">
+                <li>Click on the input field to start typing</li>
+                <li>A 60-second timer will start automatically</li>
+                <li>Green text = correct, Red text = incorrect</li>
+                <li>Press <kbd>R</kbd> to restart the test</li>
+                <li>Your best scores are saved automatically</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 class="modal-title">Test Complete!</h2>
+            
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-label">Words Per Minute</div>
+                    <div class="result-value" id="finalWpm">0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Accuracy</div>
+                    <div class="result-value" id="finalAccuracy">0%</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Total Errors</div>
+                    <div class="result-value" id="finalErrors">0</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">Characters Typed</div>
+                    <div class="result-value" id="finalChars">0</div>
+                </div>
+            </div>
+
+            <div class="result-message" id="resultMessage"></div>
+
+            <button id="retakeBtn" class="btn btn-primary btn-large">
+                Take Test Again
+            </button>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="typingSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAAB9AAACABAAZGF0YQIAAAAAAA==" type="audio/wav">
+    </audio>
+
+    <!-- JavaScript Files -->
+    <script src="script.js"></script>
+</body>
+</html>
